@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   avisoPrivacidad();
   activarModoOscuro();
   activarVolverArriba();
+  activarDescargaResultado();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
 });
 
@@ -276,5 +277,38 @@ function activarVolverArriba() {
     const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     scrollTo({ top: 0, behavior: suave ? "smooth" : "auto" });
     document.querySelector(".navbar-brand")?.focus({ preventScroll: true });
+  });
+}
+
+// HU-05: descargar el resultado del autodiagnóstico en un archivo de texto
+function activarDescargaResultado() {
+  const btn = document.getElementById("descargar-resultado");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const hoy = new Date();
+    const fecha = hoy.toISOString().slice(0, 10);
+    const acciones = [...document.querySelectorAll("#lista-mejoras li")]
+      .map((li, i) => (i + 1) + ". " + li.innerText.replace(/\s*Ver cómo\s*$/, ""));
+    const texto = [
+      "RESULTADO DEL AUTODIAGNÓSTICO - ESCUDO PYME",
+      "Fecha: " + hoy.toLocaleDateString("es-CO"),
+      "",
+      "Puntaje: " + document.getElementById("puntaje").textContent + "/100",
+      "Nivel: " + document.getElementById("nivel").textContent,
+      document.getElementById("nivel-texto").textContent,
+      "",
+      "Acciones recomendadas:",
+      ...acciones,
+      "",
+      "Guía completa: https://stellular-kataifi-d2cd7d.netlify.app",
+    ].join("\r\n");
+    const blob = new Blob(["\ufeff" + texto], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "resultado-autodiagnostico-" + fecha + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 }
