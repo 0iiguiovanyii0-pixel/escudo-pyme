@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   activarAutodiagnostico();
   avisoPrivacidad();
   activarModoOscuro();
+  activarVolverArriba();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
 });
 
@@ -248,5 +249,32 @@ function activarModoOscuro() {
     else { delete raiz.dataset.tema; delete raiz.dataset.bsTheme; }
     try { localStorage.setItem("escudo-tema", oscuro ? "oscuro" : "claro"); } catch (e) {}
     pintar();
+  });
+}
+
+// HU-04: barra de progreso de lectura y botón para volver arriba
+function activarVolverArriba() {
+  const barra = document.createElement("div");
+  barra.className = "barra-lectura";
+  barra.setAttribute("aria-hidden", "true");
+  const btn = document.createElement("button");
+  btn.className = "btn-arriba";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Volver arriba");
+  btn.innerHTML = '<span aria-hidden="true">↑</span>';
+  document.body.append(barra, btn);
+  const actualizar = () => {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const avance = total > 0 ? (scrollY / total) * 100 : 0;
+    barra.style.width = avance + "%";
+    btn.classList.toggle("visible", scrollY > 600);
+  };
+  addEventListener("scroll", actualizar, { passive: true });
+  addEventListener("resize", actualizar);
+  actualizar();
+  btn.addEventListener("click", () => {
+    const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: 0, behavior: suave ? "smooth" : "auto" });
+    document.querySelector(".navbar-brand")?.focus({ preventScroll: true });
   });
 }
