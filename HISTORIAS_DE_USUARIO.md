@@ -6,7 +6,7 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 | ID | Historia | Tipo de mantenimiento | Rama | Estado |
 |----|----------|----------------------|------|--------|
 | HU-01 | Aviso cuando el buscador del glosario no encuentra resultados | Correctivo | `feature/HU-01-glosario-sin-resultados` | Hecha |
-| HU-02 | Página 404 personalizada | Preventivo | `feature/HU-02-pagina-404` | Por hacer |
+| HU-02 | Página 404 personalizada | Preventivo | `feature/HU-02-pagina-404` | Hecha |
 | HU-03 | Modo oscuro | Adaptativo | `feature/HU-03-modo-oscuro` | Por hacer |
 | HU-04 | Botón para volver arriba y barra de progreso de lectura | Perfectivo | `feature/HU-04-volver-arriba` | Por hacer |
 | HU-05 | Descargar el resultado del autodiagnóstico | Perfectivo | `feature/HU-05-descargar-resultado` | Por hacer |
