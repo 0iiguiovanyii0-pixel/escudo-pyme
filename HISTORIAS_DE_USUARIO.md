@@ -9,7 +9,7 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 | HU-02 | Página 404 personalizada | Preventivo | `feature/HU-02-pagina-404` | Hecha |
 | HU-03 | Modo oscuro | Adaptativo | `feature/HU-03-modo-oscuro` | Hecha |
 | HU-04 | Botón para volver arriba y barra de progreso de lectura | Perfectivo | `feature/HU-04-volver-arriba` | Hecha |
-| HU-05 | Descargar el resultado del autodiagnóstico | Perfectivo | `feature/HU-05-descargar-resultado` | Por hacer |
+| HU-05 | Descargar el resultado del autodiagnóstico | Perfectivo | `feature/HU-05-descargar-resultado` | Hecha |
 
 ---
 
