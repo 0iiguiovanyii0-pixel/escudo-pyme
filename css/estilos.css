@@ -326,3 +326,14 @@ figure.foto img { transform-origin: center; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none !important; }
 }
+
+/* HU-01: aviso cuando el glosario no encuentra resultados */
+.aviso-vacio {
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  font-weight: 600;
+}
