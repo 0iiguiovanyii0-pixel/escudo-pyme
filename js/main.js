@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   activarFormularioContacto();
   activarAutodiagnostico();
   avisoPrivacidad();
+  activarModoOscuro();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
 });
 
@@ -227,5 +228,25 @@ function avisoPrivacidad() {
   caja.querySelector("button").addEventListener("click", () => {
     try { localStorage.setItem("escudo-aviso", "1"); } catch (e) {}
     caja.remove();
+  });
+}
+
+// HU-03: botón para cambiar entre modo claro y oscuro
+function activarModoOscuro() {
+  const btn = document.getElementById("btn-tema");
+  if (!btn) return;
+  const raiz = document.documentElement;
+  const pintar = () => {
+    const oscuro = raiz.dataset.tema === "oscuro";
+    btn.querySelector("span").textContent = oscuro ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", oscuro ? "Activar modo claro" : "Activar modo oscuro");
+  };
+  pintar();
+  btn.addEventListener("click", () => {
+    const oscuro = raiz.dataset.tema !== "oscuro";
+    if (oscuro) { raiz.dataset.tema = "oscuro"; raiz.dataset.bsTheme = "dark"; }
+    else { delete raiz.dataset.tema; delete raiz.dataset.bsTheme; }
+    try { localStorage.setItem("escudo-tema", oscuro ? "oscuro" : "claro"); } catch (e) {}
+    pintar();
   });
 }
