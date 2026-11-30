@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre el proyecto | Escudo Pyme</title>
+  <meta name="description" content="Cómo hice Escudo Pyme: herramientas, proceso, video de demostración, aviso de privacidad y créditos.">
+  <meta name="author" content="Guiovany Abril De Alcazar">
+  <meta property="og:title" content="Sobre el proyecto | Escudo Pyme">
+  <meta property="og:description" content="Cómo hice Escudo Pyme: herramientas, proceso, video de demostración, aviso de privacidad y créditos.">
+  <meta property="og:image" content="https://stellular-kataifi-d2cd7d.netlify.app/img/hero-candado.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <nav class="navbar navbar-expand-lg sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.4c0 7 4.8 12.3 11.5 14.3 6.7-2 11.5-7.3 11.5-14.3V6.8z" fill="#0f766e"/><path d="M16 6.2v19.6c-4.6-1.7-7.8-5.6-7.8-10.6V9.2z" fill="#0a4f4a"/><path d="m11.2 15.6 3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Escudo Pyme</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="amenazas.html">Amenazas</a></li>
+          <li class="nav-item"><a class="nav-link" href="buenas-practicas.html">Buenas prácticas</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="autodiagnostico.html">Autodiagnóstico</a></li>
+          <li class="nav-item"><a class="nav-link" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">Sobre el proyecto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main id="contenido">
+
+    <header class="page-head">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="eyebrow">Sobre el proyecto</span>
+            <h1>Cómo hice Escudo Pyme</h1>
+            <p class="lead mt-3">Este sitio es mi Actividad 4 de <strong>Electiva I: Diseño de aplicaciones web I</strong>, con la profesora Diana Toquica, en la Corporación Universitaria Iberoamericana. La idea era programar un sitio completo y publicarlo en un hosting gratuito.</p>
+            <p class="mb-0"><strong>Autor:</strong> Guiovany Abril De Alcazar · Noviembre de 2026</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="head-img-box"><img class="head-img" src="img/portatil-noche.jpg" alt="Teclado de portátil iluminado en la oscuridad" width="960" height="640"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7">
+            <div class="video-box ratio ratio-16x9" data-video></div>
+          </div>
+          <div class="col-lg-5">
+            <span class="eyebrow">Video de demostración</span>
+            <h2>El proceso, paso a paso</h2>
+            <p>En el video muestro cómo organicé las carpetas, cómo usé Bootstrap para la cuadrícula y el menú, cómo programé el autodiagnóstico y las animaciones en JavaScript, y cómo subí todo a Netlify.</p>
+            <p><a data-video-link href="#" target="_blank" rel="noopener">Abrir el video en YouTube</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt">
+      <div class="container">
+        <span class="eyebrow">Herramientas de desarrollo</span>
+        <h2>Qué usé y para qué</h2>
+        <div class="table-wrap table-responsive mt-4">
+          <table class="table-escudo">
+            <caption>Tabla 8. Herramientas usadas en el desarrollo</caption>
+            <thead><tr><th>Herramienta</th><th>Para qué la usé</th><th>Más información</th></tr></thead>
+            <tbody>
+              <tr><td>Visual Studio Code</td><td>Es el editor donde escribí el HTML, el CSS y el JavaScript.</td><td><a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a></td></tr>
+              <tr><td>HTML5</td><td>La estructura de las páginas con etiquetas semánticas: header, nav, main, section, article y footer.</td><td><a href="https://es.wikipedia.org/wiki/HTML5" target="_blank" rel="noopener">Wikipedia</a></td></tr>
+              <tr><td>CSS3</td><td>Mi propia hoja de estilos con variables de color, tipografías, tablas y la portada oscura.</td><td><a href="https://es.wikipedia.org/wiki/CSS" target="_blank" rel="noopener">Wikipedia</a></td></tr>
+              <tr><td>Bootstrap 5.3</td><td>La cuadrícula adaptable, el menú que se recoge en el celular y los espacios.</td><td><a href="https://getbootstrap.com" target="_blank" rel="noopener">getbootstrap.com</a></td></tr>
+              <tr><td>JavaScript</td><td>El autodiagnóstico, el buscador del glosario, los botones de copiar, el formulario y la red de puntos de la portada.</td><td><a href="https://es.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener">Wikipedia</a></td></tr>
+              <tr><td>GSAP y ScrollTrigger</td><td>Las animaciones: títulos que suben palabra por palabra, fotos que se destapan, el candado que sigue el mouse y lo que aparece al bajar.</td><td><a href="https://gsap.com" target="_blank" rel="noopener">gsap.com</a></td></tr>
+              <tr><td>Google Fonts</td><td>Cuatro tipografías: Space Grotesk, Source Sans 3, JetBrains Mono y Fraunces.</td><td><a href="https://fonts.google.com" target="_blank" rel="noopener">fonts.google.com</a></td></tr>
+              <tr><td>Netlify</td><td>El hosting gratis, con HTTPS y una dirección pública.</td><td><a href="https://www.netlify.com" target="_blank" rel="noopener">netlify.com</a></td></tr>
+              <tr><td>Voz de Windows</td><td>Los audios de resumen de cada sección.</td><td>Viene con Windows</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow">Proceso</span>
+            <h2>Cómo lo fui armando</h2>
+            <ol class="list-steps mt-3">
+              <li><strong>Escogí el tema</strong> y a quién iba dirigido: dueños de negocios que no saben de sistemas.</li>
+              <li><strong>Hice la maqueta</strong> de las siete páginas y escogí colores y letras.</li>
+              <li><strong>Escribí el contenido</strong> y lo revisé con fuentes oficiales como la Policía Nacional, ColCERT y la SIC.</li>
+              <li><strong>Maqueté</strong> en HTML5 con Bootstrap y mis propios estilos en CSS3.</li>
+              <li><strong>Programé</strong> las partes interactivas y las animaciones en JavaScript.</li>
+              <li><strong>Lo probé</strong> en computador y celular, y revisé que los enlaces funcionaran.</li>
+              <li><strong>Lo publiqué</strong> en Netlify y grabé el video.</li>
+            </ol>
+          </div>
+          <div class="col-lg-6">
+            <h3>Estructura de archivos</h3>
+            <div class="copy-box mt-3">
+              <button class="btn-copy" data-copiar="#estructura">Copiar</button>
+              <pre id="estructura">escudo-pyme/
+├── index.html
+├── amenazas.html
+├── buenas-practicas.html
+├── herramientas.html
+├── autodiagnostico.html
+├── glosario.html
+├── proyecto.html
+├── css/estilos.css
+├── js/main.js
+├── js/animaciones.js
+├── img/   (fotos CC0)
+└── media/ (audios)</pre>
+            </div>
+            <h3 class="mt-4">Paleta de colores</h3>
+            <ul class="list-unstyled d-flex flex-wrap gap-3 mt-2">
+              <li><span class="d-inline-block rounded-2 align-middle me-1" style="width:22px;height:22px;background:#0f766e"></span><span class="term">#0F766E</span></li>
+              <li><span class="d-inline-block rounded-2 align-middle me-1" style="width:22px;height:22px;background:#0a1422"></span><span class="term">#0A1422</span></li>
+              <li><span class="d-inline-block rounded-2 align-middle me-1" style="width:22px;height:22px;background:#5eead4"></span><span class="term">#5EEAD4</span></li>
+              <li><span class="d-inline-block rounded-2 align-middle me-1" style="width:22px;height:22px;background:#d97706"></span><span class="term">#D97706</span></li>
+              <li><span class="d-inline-block rounded-2 align-middle me-1 border" style="width:22px;height:22px;background:#f6f6f2"></span><span class="term">#F6F6F2</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="contacto">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <span class="eyebrow">Contacto</span>
+            <h2>¿Viste algo que mejorar?</h2>
+            <p>Si encontraste un error o quieres que agregue un tema, escríbeme.</p>
+            <ul class="list-check">
+              <li>Todos los campos son obligatorios.</li>
+              <li>Tus datos solo los uso para responderte.</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <form id="form-contacto" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="card-e" novalidate>
+              <input type="hidden" name="form-name" value="contacto">
+              <p class="d-none"><label>No llenar: <input name="bot-field"></label></p>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="c-nombre">Nombre</label>
+                  <input class="form-control" id="c-nombre" name="nombre" required minlength="3">
+                  <div class="invalid-feedback">Escribe tu nombre.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="c-correo">Correo</label>
+                  <input class="form-control" id="c-correo" name="correo" type="email" required>
+                  <div class="invalid-feedback">Escribe un correo válido.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="c-tipo">Tipo de negocio</label>
+                  <select class="form-select" id="c-tipo" name="tipo" required>
+                    <option value="">Escoge una opción</option>
+                    <option>Tienda o minimercado</option>
+                    <option>Restaurante o cafetería</option>
+                    <option>Servicios profesionales</option>
+                    <option>Venta por redes sociales</option>
+                    <option>Otro</option>
+                  </select>
+                  <div class="invalid-feedback">Escoge el tipo de negocio.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="c-mensaje">Mensaje</label>
+                  <textarea class="form-control" id="c-mensaje" name="mensaje" rows="4" required minlength="10"></textarea>
+                  <div class="invalid-feedback">El mensaje debe tener al menos 10 caracteres.</div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="c-acepto" name="acepto" required>
+                    <label class="form-check-label" for="c-acepto">Leí el <a href="#privacidad">aviso de privacidad</a> y autorizo el uso de mis datos para que me respondan.</label>
+                    <div class="invalid-feedback">Necesito tu autorización para poder responderte.</div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-brand mt-3" type="submit">Enviar mensaje</button>
+              <div id="aviso-contacto" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="privacidad">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <span class="eyebrow">Aviso de privacidad</span>
+            <h2>Qué datos se guardan y para qué</h2>
+            <p>Como el sitio tiene un formulario donde se escribe el nombre y el correo, dejo claro cómo se usan esos datos, según la <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981" target="_blank" rel="noopener">Ley 1581 de 2012</a>.</p>
+            <ul class="list-check">
+              <li><strong>Formulario de contacto.</strong> El nombre, el correo y el mensaje solo se usan para responder. No se venden ni se comparten.</li>
+              <li><strong>Autodiagnóstico.</strong> Las respuestas no salen de tu navegador. Solo se guarda tu último puntaje en el almacenamiento local, y lo puedes borrar limpiando los datos del sitio.</li>
+              <li><strong>Cookies.</strong> No uso cookies de publicidad ni de analítica. El video se carga desde youtube-nocookie.com, la versión de YouTube que no guarda cookies hasta que le das reproducir.</li>
+              <li><strong>Tus derechos.</strong> Puedes pedir que se corrijan o se borren tus datos escribiendo por el formulario.</li>
+            </ul>
+          </div>
+          <div class="col-lg-5">
+            <div class="table-wrap">
+              <table class="table-escudo">
+                <caption>Tabla 9. Datos que maneja el sitio</caption>
+                <thead><tr><th>Dato</th><th>Dónde queda</th></tr></thead>
+                <tbody>
+                  <tr><td>Nombre y correo</td><td>Formularios de Netlify, solo para responder</td></tr>
+                  <tr><td>Último puntaje</td><td>Tu navegador (localStorage)</td></tr>
+                  <tr><td>Aviso aceptado</td><td>Tu navegador (localStorage)</td></tr>
+                  <tr><td>Cookies de publicidad</td><td>Ninguna</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="creditos">
+      <div class="container">
+        <span class="eyebrow">Créditos y referencias</span>
+        <h2>Fotografías</h2>
+        <p class="text-muted-2">Todas las fotos son de dominio público (licencia CC0). Las encontré con el buscador Openverse.</p>
+        <div class="table-wrap table-responsive">
+          <table class="table-escudo">
+            <caption>Tabla 10. De dónde salieron las imágenes</caption>
+            <thead><tr><th>Archivo</th><th>Título y autor</th><th>Banco</th><th>Enlace</th></tr></thead>
+            <tbody>
+              <tr><td><span class="term">hero-candado.jpg</span></td><td>Candado sobre teclado</td><td>rawpixel</td><td><a href="https://www.rawpixel.com/image/5908216/image-background-public-domain-laptop" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">tienda-abierta.jpg</span></td><td>Shop Store, Mike Petrucci</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/shop-store-I93PW8NE0F" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">cafeteria.jpg</span></td><td>Coffee Shop, Jordan Sanchez</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/coffee-shop-CYWVWT28TI" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">floristeria.jpg</span></td><td>Flower Shop, Studio 7042</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/flower-shop-IV7EK6TSJS" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">phishing.jpg</span></td><td>Scam phishing email, Mohamed Hassan</td><td>Wikimedia Commons</td><td><a href="https://commons.wikimedia.org/w/index.php?curid=149797851" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">smishing.jpg</span></td><td>Smartphone Cellphone, Freestocks.org</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/smartphone-cellphone-J58JT39MOI" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">ransomware.jpg</span></td><td>Business Man, Direct Media</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/business-man-TNKLX6MUWC" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">trabajo-portatil.jpg</span></td><td>Laptop Typing, Kristin Hardwick</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/laptop-typing-MOK9SCVSIP" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">discos-respaldo.jpg</span></td><td>Computer Hard, Lenharth Systems</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/computer-hard-2J3PLNMO9M" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">celular-2fa.jpg</span></td><td>Iphone Smartphone, Adrianna Calvo</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">equipo-capacitacion.jpg</span></td><td>Team Meeting, Startup Stock Photos</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/team-meeting-JBW2PXDOL6" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">escritorio.jpg</span></td><td>Top Workspace, Top Down Tech</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/top-workspace-ILQA1VXXOJ" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">servidores.jpg</span></td><td>Computer server room</td><td>rawpixel</td><td><a href="https://www.rawpixel.com/image/5906639/photo-image-light-desktop-wallpapers-public-domain" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">autodiagnostico.jpg</span></td><td>Woman Laptop, Burst</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/woman-laptop-C7ARZC9TPU" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">llaves.jpg</span></td><td>Key Lock, George Becker</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/key-lock-SZE0NDYC0F" target="_blank" rel="noopener">Ver original</a></td></tr>
+              <tr><td><span class="term">portatil-noche.jpg</span></td><td>Laptop Keyboard, One Idea LLC</td><td>StockSnap</td><td><a href="https://stocksnap.io/photo/laptop-keyboard-QGU10TMNPE" target="_blank" rel="noopener">Ver original</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 class="mt-5">Referencias</h2>
+        <ul class="mt-3">
+          <li>Congreso de Colombia. (2009). <em>Ley 1273 de 2009, por medio de la cual se modifica el Código Penal y se crea un nuevo bien jurídico tutelado denominado "de la protección de la información y de los datos"</em>. <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34492" target="_blank" rel="noopener">Función Pública</a></li>
+          <li>Congreso de Colombia. (2012). <em>Ley Estatutaria 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales</em>. <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981" target="_blank" rel="noopener">Función Pública</a></li>
+          <li>Deaton, M. (2008). Stylin' with CSS: A designer's guide. <em>Technical Communication, 55</em>(1), 78-79.</li>
+          <li>Hawley, T. (2012). The complete idiot's guide to HTML5 and CSS3. <em>Technical Communication</em>.</li>
+          <li>Houser, A. (2014). How HTML5, CSS3, and JavaScript are changing the web. <em>Intercom, 61</em>.</li>
+          <li>Instituto Nacional de Ciberseguridad. (s.f.). <em>Protege tu empresa</em>. <a href="https://www.incibe.es/empresas" target="_blank" rel="noopener">incibe.es/empresas</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand text-white mb-2" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.4c0 7 4.8 12.3 11.5 14.3 6.7-2 11.5-7.3 11.5-14.3V6.8z" fill="#0f766e"/><path d="M16 6.2v19.6c-4.6-1.7-7.8-5.6-7.8-10.6V9.2z" fill="#0a4f4a"/><path d="m11.2 15.6 3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-white">Escudo Pyme</span></a>
+          <p class="mt-2">Una guía de seguridad digital para pequeños negocios en Colombia. La hice como proyecto de clase, sin fines comerciales.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>La guía</h4>
+          <ul>
+            <li><a href="amenazas.html">Amenazas comunes</a></li>
+            <li><a href="buenas-practicas.html">Buenas prácticas</a></li>
+            <li><a href="herramientas.html">Herramientas gratuitas</a></li>
+            <li><a href="autodiagnostico.html">Autodiagnóstico</a></li>
+            <li><a href="proyecto.html#privacidad">Aviso de privacidad</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h4>Si te pasa algo</h4>
+          <ul>
+            <li><a href="https://caivirtual.policia.gov.co" target="_blank" rel="noopener">CAI Virtual, Policía Nacional</a></li>
+            <li><a href="https://www.colcert.gov.co" target="_blank" rel="noopener">ColCERT</a></li>
+            <li><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">© <span data-anio>2026</span> Guiovany Abril De Alcazar · Electiva I: Diseño de aplicaciones web I · Corporación Universitaria Iberoamericana. Fotos de dominio público (CC0), los créditos están en <a href="proyecto.html#creditos">Sobre el proyecto</a>.</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animaciones.js"></script>
+</body>
+</html>

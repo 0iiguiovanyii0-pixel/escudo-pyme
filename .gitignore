@@ -1,0 +1,17 @@
+# Archivos que no deben subirse al repositorio
+
+# Paquetes comprimidos para subir a Netlify
+*.zip
+
+# Videos de demostración (pesan mucho; el video está en YouTube)
+*.mp4
+
+# Notas y borradores locales
+notas-privadas.txt
+borradores/
+
+# Configuración del editor y archivos del sistema
+.vscode/
+Thumbs.db
+desktop.ini
+*.log

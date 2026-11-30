@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autodiagnóstico | Escudo Pyme</title>
+  <meta name="description" content="Cuestionario de 10 preguntas para medir qué tan protegido está un negocio pequeño, con puntaje y recomendaciones.">
+  <meta name="author" content="Guiovany Abril De Alcazar">
+  <meta property="og:title" content="Autodiagnóstico | Escudo Pyme">
+  <meta property="og:description" content="Cuestionario de 10 preguntas para medir qué tan protegido está un negocio pequeño, con puntaje y recomendaciones.">
+  <meta property="og:image" content="https://stellular-kataifi-d2cd7d.netlify.app/img/hero-candado.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <nav class="navbar navbar-expand-lg sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.4c0 7 4.8 12.3 11.5 14.3 6.7-2 11.5-7.3 11.5-14.3V6.8z" fill="#0f766e"/><path d="M16 6.2v19.6c-4.6-1.7-7.8-5.6-7.8-10.6V9.2z" fill="#0a4f4a"/><path d="m11.2 15.6 3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Escudo Pyme</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="amenazas.html">Amenazas</a></li>
+          <li class="nav-item"><a class="nav-link" href="buenas-practicas.html">Buenas prácticas</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="autodiagnostico.html">Autodiagnóstico</a></li>
+          <li class="nav-item"><a class="nav-link" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">Sobre el proyecto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main id="contenido">
+
+    <header class="page-head">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="eyebrow">Sección 4 · Autodiagnóstico</span>
+            <h1>¿Qué tan protegido está tu negocio?</h1>
+            <p class="lead mt-3">Contesta las 10 preguntas con sinceridad. Al final te sale un puntaje de 0 a 100 y la lista de lo que te falta, con enlaces a la parte de la guía donde lo explico.</p>
+            <p id="previo" class="nota ok mt-3" hidden></p>
+          </div>
+          <div class="col-lg-5">
+            <div class="head-img-box"><img class="head-img" src="img/autodiagnostico.jpg" alt="Mujer revisando su portátil con una taza en la mano" width="960" height="640"></div>
+          </div>
+        </div>
+      <div class="audio-box mt-4">
+        <span class="label">🎧 Escucha la introducción</span>
+        <audio controls preload="none" src="media/autodiagnostico.wav">Tu navegador no reproduce audio.</audio>
+      </div>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <h2 class="h3">Cómo funciona</h2>
+            <ol class="list-steps mt-3">
+              <li><strong>Responde</strong> cada pregunta con Sí, Más o menos o No.</li>
+              <li><strong>Dale clic</strong> al botón del final para ver tu resultado.</li>
+              <li><strong>Empieza</strong> por las primeras acciones de la lista.</li>
+            </ol>
+            <div class="table-wrap mt-4">
+              <table class="table-escudo">
+                <caption>Tabla 6. Cómo leer el resultado</caption>
+                <thead><tr><th>Puntaje</th><th>Nivel</th></tr></thead>
+                <tbody>
+                  <tr><td>80 a 100</td><td><span class="risk risk-bajo">Protección buena</span></td></tr>
+                  <tr><td>50 a 79</td><td><span class="risk risk-medio">Protección parcial</span></td></tr>
+                  <tr><td>0 a 49</td><td><span class="risk risk-alto">Riesgo alto</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="list-check mt-4 small">
+              <li>Sí vale 10 puntos, Más o menos vale 5 y No vale 0.</li>
+              <li>Tus respuestas no se mandan a ningún lado.</li>
+              <li>Solo queda guardado tu último puntaje en este navegador.</li>
+            </ul>
+          </div>
+          <div class="col-lg-8">
+            <form id="form-diagnostico" novalidate>
+            <fieldset class="q-card" data-q="q1">
+              <legend><span class="q-num">01</span>¿Tienes activa la verificación en dos pasos en el correo y en el banco del negocio?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q1a" name="q1" value="10"><label for="q1a">Sí</label>
+                <input type="radio" id="q1b" name="q1" value="5"><label for="q1b">Más o menos</label>
+                <input type="radio" id="q1c" name="q1" value="0"><label for="q1c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q2">
+              <legend><span class="q-num">02</span>¿Usas una contraseña diferente para cada servicio?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q2a" name="q2" value="10"><label for="q2a">Sí</label>
+                <input type="radio" id="q2b" name="q2" value="5"><label for="q2b">Más o menos</label>
+                <input type="radio" id="q2c" name="q2" value="0"><label for="q2c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q3">
+              <legend><span class="q-num">03</span>¿Haces copias de seguridad por lo menos cada semana y ya probaste recuperarlas?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q3a" name="q3" value="10"><label for="q3a">Sí</label>
+                <input type="radio" id="q3b" name="q3" value="5"><label for="q3b">Más o menos</label>
+                <input type="radio" id="q3c" name="q3" value="0"><label for="q3c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q4">
+              <legend><span class="q-num">04</span>¿Los computadores y celulares se actualizan solos?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q4a" name="q4" value="10"><label for="q4a">Sí</label>
+                <input type="radio" id="q4b" name="q4" value="5"><label for="q4b">Más o menos</label>
+                <input type="radio" id="q4c" name="q4" value="0"><label for="q4c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q5">
+              <legend><span class="q-num">05</span>¿Todos los equipos tienen el antivirus prendido?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q5a" name="q5" value="10"><label for="q5a">Sí</label>
+                <input type="radio" id="q5b" name="q5" value="5"><label for="q5b">Más o menos</label>
+                <input type="radio" id="q5c" name="q5" value="0"><label for="q5c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q6">
+              <legend><span class="q-num">06</span>¿Llamas a tus proveedores para confirmar cuando te dicen que cambiaron de cuenta bancaria?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q6a" name="q6" value="10"><label for="q6a">Sí</label>
+                <input type="radio" id="q6b" name="q6" value="5"><label for="q6b">Más o menos</label>
+                <input type="radio" id="q6c" name="q6" value="0"><label for="q6c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q7">
+              <legend><span class="q-num">07</span>¿Tus empleados saben reconocer un correo o un mensaje falso?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q7a" name="q7" value="10"><label for="q7a">Sí</label>
+                <input type="radio" id="q7b" name="q7" value="5"><label for="q7b">Más o menos</label>
+                <input type="radio" id="q7c" name="q7" value="0"><label for="q7c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q8">
+              <legend><span class="q-num">08</span>¿El wifi de los clientes está separado de la red de la caja?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q8a" name="q8" value="10"><label for="q8a">Sí</label>
+                <input type="radio" id="q8b" name="q8" value="5"><label for="q8b">Más o menos</label>
+                <input type="radio" id="q8c" name="q8" value="0"><label for="q8c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q9">
+              <legend><span class="q-num">09</span>¿Los portátiles tienen el disco cifrado y clave para entrar?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q9a" name="q9" value="10"><label for="q9a">Sí</label>
+                <input type="radio" id="q9b" name="q9" value="5"><label for="q9b">Más o menos</label>
+                <input type="radio" id="q9c" name="q9" value="0"><label for="q9c">No</label>
+              </div>
+            </fieldset>
+            <fieldset class="q-card" data-q="q10">
+              <legend><span class="q-num">10</span>¿Tienes escrito qué hacer y a quién llamar si pasa algo?</legend>
+              <div class="q-opts">
+                <input type="radio" id="q10a" name="q10" value="10"><label for="q10a">Sí</label>
+                <input type="radio" id="q10b" name="q10" value="5"><label for="q10b">Más o menos</label>
+                <input type="radio" id="q10c" name="q10" value="0"><label for="q10c">No</label>
+              </div>
+            </fieldset>
+              <p id="faltan" class="nota peligro" hidden></p>
+              <button class="btn btn-brand btn-lg mt-2" type="submit">Ver mi resultado</button>
+            </form>
+
+            <div id="resultado" class="card-e mt-5" aria-live="polite">
+              <span class="eyebrow">Tu resultado</span>
+              <div class="d-flex align-items-end gap-3 flex-wrap">
+                <div class="score-ring"><span id="puntaje">0</span><small class="fs-5 text-muted-2">/100</small></div>
+                <h3 id="nivel" class="mb-2"></h3>
+              </div>
+              <div class="meter my-3"><span id="barra"></span></div>
+              <p id="nivel-texto"></p>
+              <h4 class="h5 mt-4">Lo que te recomiendo hacer</h4>
+              <ol id="lista-mejoras" class="mt-2"></ol>
+              <div class="d-flex gap-2 flex-wrap mt-3">
+                <button class="btn-copy light" data-copiar="#resultado">Copiar resultado</button>
+                <button class="btn-copy light" type="button" onclick="window.print()">Imprimir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand text-white mb-2" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.4c0 7 4.8 12.3 11.5 14.3 6.7-2 11.5-7.3 11.5-14.3V6.8z" fill="#0f766e"/><path d="M16 6.2v19.6c-4.6-1.7-7.8-5.6-7.8-10.6V9.2z" fill="#0a4f4a"/><path d="m11.2 15.6 3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-white">Escudo Pyme</span></a>
+          <p class="mt-2">Una guía de seguridad digital para pequeños negocios en Colombia. La hice como proyecto de clase, sin fines comerciales.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>La guía</h4>
+          <ul>
+            <li><a href="amenazas.html">Amenazas comunes</a></li>
+            <li><a href="buenas-practicas.html">Buenas prácticas</a></li>
+            <li><a href="herramientas.html">Herramientas gratuitas</a></li>
+            <li><a href="autodiagnostico.html">Autodiagnóstico</a></li>
+            <li><a href="proyecto.html#privacidad">Aviso de privacidad</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h4>Si te pasa algo</h4>
+          <ul>
+            <li><a href="https://caivirtual.policia.gov.co" target="_blank" rel="noopener">CAI Virtual, Policía Nacional</a></li>
+            <li><a href="https://www.colcert.gov.co" target="_blank" rel="noopener">ColCERT</a></li>
+            <li><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">© <span data-anio>2026</span> Guiovany Abril De Alcazar · Electiva I: Diseño de aplicaciones web I · Corporación Universitaria Iberoamericana. Fotos de dominio público (CC0), los créditos están en <a href="proyecto.html#creditos">Sobre el proyecto</a>.</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animaciones.js"></script>
+</body>
+</html>
