@@ -11,6 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
   activarFormularioContacto();
   activarAutodiagnostico();
   avisoPrivacidad();
+  activarModoOscuro();
+  activarVolverArriba();
+  activarDescargaResultado();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
 });
 
@@ -101,6 +104,9 @@ function activarBuscadorGlosario() {
       h.hidden = !hay;
     });
     contador.textContent = visibles + (visibles === 1 ? " término" : " términos");
+    // HU-01: avisar cuando la búsqueda no encuentra nada
+    const aviso = document.getElementById("sin-resultados");
+    if (aviso) aviso.hidden = visibles !== 0;
   });
 }
 
@@ -224,5 +230,85 @@ function avisoPrivacidad() {
   caja.querySelector("button").addEventListener("click", () => {
     try { localStorage.setItem("escudo-aviso", "1"); } catch (e) {}
     caja.remove();
+  });
+}
+
+// HU-03: botón para cambiar entre modo claro y oscuro
+function activarModoOscuro() {
+  const btn = document.getElementById("btn-tema");
+  if (!btn) return;
+  const raiz = document.documentElement;
+  const pintar = () => {
+    const oscuro = raiz.dataset.tema === "oscuro";
+    btn.querySelector("span").textContent = oscuro ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", oscuro ? "Activar modo claro" : "Activar modo oscuro");
+  };
+  pintar();
+  btn.addEventListener("click", () => {
+    const oscuro = raiz.dataset.tema !== "oscuro";
+    if (oscuro) { raiz.dataset.tema = "oscuro"; raiz.dataset.bsTheme = "dark"; }
+    else { delete raiz.dataset.tema; delete raiz.dataset.bsTheme; }
+    try { localStorage.setItem("escudo-tema", oscuro ? "oscuro" : "claro"); } catch (e) {}
+    pintar();
+  });
+}
+
+// HU-04: barra de progreso de lectura y botón para volver arriba
+function activarVolverArriba() {
+  const barra = document.createElement("div");
+  barra.className = "barra-lectura";
+  barra.setAttribute("aria-hidden", "true");
+  const btn = document.createElement("button");
+  btn.className = "btn-arriba";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Volver arriba");
+  btn.innerHTML = '<span aria-hidden="true">↑</span>';
+  document.body.append(barra, btn);
+  const actualizar = () => {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const avance = total > 0 ? (scrollY / total) * 100 : 0;
+    barra.style.width = avance + "%";
+    btn.classList.toggle("visible", scrollY > 600);
+  };
+  addEventListener("scroll", actualizar, { passive: true });
+  addEventListener("resize", actualizar);
+  actualizar();
+  btn.addEventListener("click", () => {
+    const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: 0, behavior: suave ? "smooth" : "auto" });
+    document.querySelector(".navbar-brand")?.focus({ preventScroll: true });
+  });
+}
+
+// HU-05: descargar el resultado del autodiagnóstico en un archivo de texto
+function activarDescargaResultado() {
+  const btn = document.getElementById("descargar-resultado");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const hoy = new Date();
+    const fecha = hoy.toISOString().slice(0, 10);
+    const acciones = [...document.querySelectorAll("#lista-mejoras li")]
+      .map((li, i) => (i + 1) + ". " + li.innerText.replace(/\s*Ver cómo\s*$/, ""));
+    const texto = [
+      "RESULTADO DEL AUTODIAGNÓSTICO - ESCUDO PYME",
+      "Fecha: " + hoy.toLocaleDateString("es-CO"),
+      "",
+      "Puntaje: " + document.getElementById("puntaje").textContent + "/100",
+      "Nivel: " + document.getElementById("nivel").textContent,
+      document.getElementById("nivel-texto").textContent,
+      "",
+      "Acciones recomendadas:",
+      ...acciones,
+      "",
+      "Guía completa: https://stellular-kataifi-d2cd7d.netlify.app",
+    ].join("\r\n");
+    const blob = new Blob(["\ufeff" + texto], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "resultado-autodiagnostico-" + fecha + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 }
