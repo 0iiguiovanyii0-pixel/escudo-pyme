@@ -101,6 +101,9 @@ function activarBuscadorGlosario() {
       h.hidden = !hay;
     });
     contador.textContent = visibles + (visibles === 1 ? " término" : " términos");
+    // HU-01: avisar cuando la búsqueda no encuentra nada
+    const aviso = document.getElementById("sin-resultados");
+    if (aviso) aviso.hidden = visibles !== 0;
   });
 }
 
