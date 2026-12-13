@@ -2,7 +2,7 @@
 // Si la persona pidió reducir el movimiento en su sistema, solo se dibuja la red sin animar.
 
 (() => {
-  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.movimiento === "pausado";
   const conMouse = matchMedia("(pointer: fine)").matches;
 
   redDePuntos(reducir);
@@ -68,7 +68,7 @@
 
   // 7. Elementos que aparecen al hacer scroll, en grupos.
   // Issue #11: se anima solo la opacidad (no visibility) para que los lectores de pantalla siempre encuentren los títulos.
-  const aparecer = ".card-e:not(#resultado), .q-card, .glos-item, .table-wrap, .nota, .copy-box, .audio-box, .video-box, section.block h2, section.block .eyebrow, .list-steps > li, .list-check > li";
+  const aparecer = window.escudoAparecer = ".card-e:not(#resultado), .q-card, .glos-item, .table-wrap, .nota, .copy-box, .audio-box, .video-box, section.block h2, section.block .eyebrow, .list-steps > li, .list-check > li";
   gsap.set(aparecer, { y: 34, opacity: 0 });
   ScrollTrigger.batch(aparecer, {
     start: "top 90%",
@@ -151,6 +151,7 @@ function inclinarCandado() {
     prof: Number(c.dataset.prof || 20),
   }));
   zona.addEventListener("mousemove", (e) => {
+    if (window.escudoPausado) return;
     const r = zona.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width - 0.5;
     const ny = (e.clientY - r.top) / r.height - 0.5;
@@ -170,6 +171,7 @@ function botonesMagneticos() {
     const mx = gsap.quickTo(b, "x", { duration: 0.4, ease: "power3" });
     const my = gsap.quickTo(b, "y", { duration: 0.4, ease: "power3" });
     b.addEventListener("mousemove", (e) => {
+      if (window.escudoPausado) return;
       const r = b.getBoundingClientRect();
       mx((e.clientX - r.left - r.width / 2) * 0.3);
       my((e.clientY - r.top - r.height / 2) * 0.4);
@@ -230,7 +232,7 @@ function redDePuntos(reducir) {
   }
 
   function ciclo() {
-    if (visible) dibujar();
+    if (visible && !window.escudoPausado) dibujar();
     requestAnimationFrame(ciclo);
   }
 
@@ -245,3 +247,15 @@ function redDePuntos(reducir) {
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(lienzo);
   if (reducir) dibujar(); else ciclo();
 }
+
+// HU-07: detener todas las animaciones sin recargar la página (WCAG 2.2.2)
+window.escudoPausarAnimaciones = function () {
+  window.escudoPausado = true;
+  if (!window.gsap) return;
+  gsap.globalTimeline.getChildren(true, true, false).forEach((t) => { t.progress(1); t.kill(); });
+  if (window.ScrollTrigger) ScrollTrigger.getAll().forEach((st) => st.kill());
+  if (window.escudoAparecer) gsap.set(window.escudoAparecer, { autoAlpha: 1, y: 0 });
+  gsap.set(".tilt-card, .chip, .marquee-track, .btn-brand, .btn-line, .btn-line-light, figure.foto img, .card-e .img-box img, .head-img-box img, h1 .w > span",
+    { clearProps: "transform" });
+  gsap.set(".head-img-box", { clearProps: "clipPath" });
+};

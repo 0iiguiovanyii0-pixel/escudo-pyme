@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   activarAutodiagnostico();
   avisoPrivacidad();
   activarModoOscuro();
+  activarPanelAccesibilidad();
   activarVolverArriba();
   activarDescargaResultado();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -310,5 +311,42 @@ function activarDescargaResultado() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+}
+
+// HU-07: panel de accesibilidad y botón para pausar las animaciones
+function activarPanelAccesibilidad() {
+  const btn = document.getElementById("btn-a11y");
+  const panel = document.getElementById("panel-a11y");
+  if (!btn || !panel) return;
+  const abrir = (si) => {
+    panel.hidden = !si;
+    btn.setAttribute("aria-expanded", si ? "true" : "false");
+  };
+  btn.addEventListener("click", () => abrir(panel.hidden));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) { abrir(false); btn.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) abrir(false);
+  });
+
+  const pausa = document.getElementById("btn-pausa");
+  const pintarPausa = () => {
+    const pausado = document.documentElement.dataset.movimiento === "pausado";
+    pausa.setAttribute("aria-pressed", pausado ? "true" : "false");
+    pausa.textContent = pausado ? "▶ Reanudar animaciones" : "⏸ Pausar animaciones";
+  };
+  pintarPausa();
+  pausa.addEventListener("click", () => {
+    if (document.documentElement.dataset.movimiento === "pausado") {
+      try { localStorage.removeItem("escudo-movimiento"); } catch (e) {}
+      location.reload();
+      return;
+    }
+    document.documentElement.dataset.movimiento = "pausado";
+    try { localStorage.setItem("escudo-movimiento", "pausado"); } catch (e) {}
+    if (window.escudoPausarAnimaciones) window.escudoPausarAnimaciones();
+    pintarPausa();
   });
 }

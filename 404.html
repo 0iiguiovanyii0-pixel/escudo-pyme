@@ -25,6 +25,12 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    // HU-07: si la persona pausó las animaciones, se respeta antes de pintar la página
+    (function () {
+      try { if (localStorage.getItem("escudo-movimiento") === "pausado") document.documentElement.dataset.movimiento = "pausado"; } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -43,6 +49,18 @@
           <li class="nav-item"><a class="nav-link" href="/autodiagnostico.html">Autodiagnóstico</a></li>
           <li class="nav-item"><a class="nav-link" href="/glosario.html">Glosario</a></li>
           <li class="nav-item"><a class="nav-link" href="/proyecto.html">Sobre el proyecto</a></li>
+          <li class="nav-item ms-lg-2 position-relative">
+            <button class="btn-tema" id="btn-a11y" type="button" aria-expanded="false" aria-controls="panel-a11y" aria-label="Ajustes de accesibilidad" title="Ajustes de accesibilidad"><span aria-hidden="true">♿</span></button>
+            <div class="panel-a11y" id="panel-a11y" hidden>
+              <p class="panel-a11y-titulo">Accesibilidad</p>
+              <!-- a11y-texto -->
+              <div class="a11y-grupo">
+                <span class="a11y-label">Movimiento</span>
+                <button type="button" class="a11y-opcion" id="btn-pausa" aria-pressed="false">⏸ Pausar animaciones</button>
+              </div>
+              <!-- a11y-link -->
+            </div>
+          </li>
           <li class="nav-item ms-lg-2"><button class="btn-tema" id="btn-tema" type="button" aria-label="Activar modo oscuro" title="Cambiar tema"><span aria-hidden="true">🌙</span></button></li>
         </ul>
       </div>

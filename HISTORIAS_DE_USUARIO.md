@@ -10,6 +10,7 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 | HU-03 | Modo oscuro | Adaptativo | `feature/HU-03-modo-oscuro` | Hecha |
 | HU-04 | Botón para volver arriba y barra de progreso de lectura | Perfectivo | `feature/HU-04-volver-arriba` | Hecha |
 | HU-05 | Descargar el resultado del autodiagnóstico | Perfectivo | `feature/HU-05-descargar-resultado` | Hecha |
+| HU-07 | Botón para pausar las animaciones | Accesibilidad (WCAG 2.2.2) | `feature/HU-07-pausar-animaciones` | Hecha |
 
 ---
 
@@ -70,3 +71,14 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 1. Junto al resultado aparece el botón «Descargar resultado».
 2. Se descarga un archivo `.txt` con la fecha, el puntaje, el nivel y las acciones recomendadas.
 3. El archivo se genera en el navegador, sin enviar datos a ningún servidor.
+
+## HU-07. Pausar las animaciones (issue #6)
+
+**Como** persona a la que el movimiento en pantalla distrae o marea,
+**quiero** un botón para detener las animaciones del sitio,
+**para** leer con calma.
+
+**Criterios de aceptación**
+1. Botón «Pausar animaciones» en el panel de accesibilidad del menú, en todas las páginas.
+2. Al activarlo se detienen la franja de términos, la red de puntos, las etiquetas flotantes y las animaciones al bajar.
+3. La elección se guarda en el navegador.
