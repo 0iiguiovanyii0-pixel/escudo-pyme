@@ -1,7 +1,13 @@
-# Pruebas de aceptación de las historias de usuario HU-01 a HU-05 (Escudo Pyme)
+# Pruebas de aceptación de Escudo Pyme: HU-01 a HU-10 y errores corregidos (#1, #2, #3, #11)
 # Se ejecutan en la rama qa antes de pasar a producción: python pruebas/verificar_historias.py
 import os
 import sys
+
+# Salida en UTF-8 para que la consola de Windows muestre tildes y el signo «−»
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -28,10 +34,20 @@ PRUEBAS = [
     ("HU-04", "El botón tiene texto accesible", 'aria-label", "Volver arriba"' in main_js),
     ("HU-05", "El autodiagnóstico tiene el botón de descarga", 'id="descargar-resultado"' in leer("autodiagnostico.html")),
     ("HU-05", "El archivo se genera en el navegador (Blob)", "new Blob(" in main_js),
+    ("#1", "Los enlaces del texto del pie van subrayados", ".site-footer .legal a { text-decoration: underline" in css),
+    ("#2", "El pie no usa h4 y Amenazas tiene h2 antes de las tarjetas", all("<h4>La guía</h4>" not in leer(p) for p in paginas) and 'class="visually-hidden">Las siete amenazas</h2>' in leer("amenazas.html")),
+    ("#3", "La barra de puntaje tiene color en modo oscuro", '[data-tema="oscuro"] .meter' in css),
+    ("#11", "Las animaciones no ocultan contenido (sin autoAlpha)", "autoAlpha" not in leer("js/animaciones.js")),
+    ("HU-06", "Los 5 audios tienen transcripción", all('class="btn-transcripcion"' in leer(p) and 'class="transcripcion"' in leer(p) for p in ("amenazas.html", "buenas-practicas.html", "herramientas.html", "autodiagnostico.html", "glosario.html"))),
+    ("HU-07", "Todas las páginas tienen el botón de pausa", all('id="btn-pausa"' in leer(p) for p in paginas)),
+    ("HU-07", "Existe la función que detiene las animaciones", "window.escudoPausarAnimaciones" in leer("js/animaciones.js")),
+    ("HU-08", "Todas las páginas tienen A−, A y A+", all(leer(p).count("data-texto=") == 3 for p in paginas)),
+    ("HU-09", "Existe accesibilidad.html y se enlaza en todas las páginas", os.path.exists(os.path.join(RAIZ, "accesibilidad.html")) and all("accesibilidad.html" in leer(p) for p in paginas)),
+    ("HU-10", "Hay estilo de foco visible de 3 px", ":focus-visible { outline: 3px solid" in css),
 ]
 
 fallas = 0
-print("Pruebas de aceptación - Escudo Pyme")
+print("Pruebas de aceptación - Escudo Pyme v1.2")
 print("-" * 60)
 for hu, nombre, ok in PRUEBAS:
     print(f"[{'OK ' if ok else 'FALLA'}] {hu}  {nombre}")
