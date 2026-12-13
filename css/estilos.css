@@ -390,3 +390,6 @@ figure.foto img { transform-origin: center; }
 .btn-arriba:hover { background: var(--brand-dark); }
 .btn-arriba:focus-visible { outline: 3px solid #9fd2ca; outline-offset: 3px; }
 @media print { .barra-lectura, .btn-arriba { display: none !important; } }
+
+/* Issue #1: los enlaces dentro del texto del pie se subrayan (WCAG 1.4.1) */
+.site-footer .legal a { text-decoration: underline; text-underline-offset: 3px; }
