@@ -1,0 +1,4 @@
+# Configuración de Netlify (v1.3): el sitio se genera con las plantillas antes de publicarse
+[build]
+  command = "python3 herramientas/construir.py"
+  publish = "dist"
