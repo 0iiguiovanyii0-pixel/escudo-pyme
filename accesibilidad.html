@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accesibilidad | Escudo Pyme</title>
+  <meta name="description" content="Ayudas de accesibilidad de Escudo Pyme, nivel de conformidad y cómo reportar un problema.">
+  <meta name="author" content="Guiovany Abril De Alcazar">
+  <meta property="og:title" content="Accesibilidad | Escudo Pyme">
+  <meta property="og:description" content="Ayudas de accesibilidad de Escudo Pyme.">
+  <meta property="og:image" content="https://stellular-kataifi-d2cd7d.netlify.app/img/hero-candado.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+  <script>
+    // HU-03: aplicar el tema guardado o el del sistema antes de pintar la página
+    (function () {
+      try {
+        var t = localStorage.getItem("escudo-tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+        if (t === "oscuro") { document.documentElement.dataset.tema = "oscuro"; document.documentElement.dataset.bsTheme = "dark"; }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    // HU-07: si la persona pausó las animaciones, se respeta antes de pintar la página
+    (function () {
+      try { if (localStorage.getItem("escudo-movimiento") === "pausado") document.documentElement.dataset.movimiento = "pausado"; } catch (e) {}
+    })();
+  </script>
+  <script>
+    // HU-08: tamaño de texto guardado
+    (function () {
+      try { var t = localStorage.getItem("escudo-texto"); if (t) document.documentElement.style.fontSize = t + "%"; } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <nav class="navbar navbar-expand-lg sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.4c0 7 4.8 12.3 11.5 14.3 6.7-2 11.5-7.3 11.5-14.3V6.8z" fill="#0f766e"/><path d="M16 6.2v19.6c-4.6-1.7-7.8-5.6-7.8-10.6V9.2z" fill="#0a4f4a"/><path d="m11.2 15.6 3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Escudo Pyme</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="amenazas.html">Amenazas</a></li>
+          <li class="nav-item"><a class="nav-link" href="buenas-practicas.html">Buenas prácticas</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="autodiagnostico.html">Autodiagnóstico</a></li>
+          <li class="nav-item"><a class="nav-link" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">Sobre el proyecto</a></li>
+          <li class="nav-item ms-lg-2 position-relative">
+            <button class="btn-tema" id="btn-a11y" type="button" aria-expanded="false" aria-controls="panel-a11y" aria-label="Ajustes de accesibilidad" title="Ajustes de accesibilidad"><span aria-hidden="true">♿</span></button>
+            <div class="panel-a11y" id="panel-a11y" hidden>
+              <p class="panel-a11y-titulo">Accesibilidad</p>
+              <div class="a11y-grupo" role="group" aria-labelledby="lbl-texto">
+                <span class="a11y-label" id="lbl-texto">Tamaño del texto <span class="a11y-valor" id="valor-texto" aria-live="polite">100 %</span></span>
+                <div class="a11y-fila">
+                  <button type="button" class="a11y-opcion" data-texto="menos" aria-label="Reducir el texto">A−</button>
+                  <button type="button" class="a11y-opcion" data-texto="normal" aria-label="Tamaño normal del texto">A</button>
+                  <button type="button" class="a11y-opcion" data-texto="mas" aria-label="Aumentar el texto">A+</button>
+                </div>
+              </div>
+              <div class="a11y-grupo">
+                <span class="a11y-label">Movimiento</span>
+                <button type="button" class="a11y-opcion" id="btn-pausa" aria-pressed="false">⏸ Pausar animaciones</button>
+              </div>
+              <a class="a11y-link" href="accesibilidad.html">Ver todas las ayudas</a>
+            </div>
+          </li>
+          <li class="nav-item ms-lg-2"><button class="btn-tema" id="btn-tema" type="button" aria-label="Activar modo oscuro" title="Cambiar tema"><span aria-hidden="true">🌙</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main id="contenido">
+    <header class="page-head">
+      <div class="container">
+        <span class="eyebrow">Accesibilidad</span>
+        <h1>Un sitio que cualquiera pueda usar</h1>
+        <p class="lead mt-3">Quiero que esta guía la pueda usar un dueño de negocio con baja visión, alguien que no oye bien o una persona que navega solo con el teclado. Aquí cuento qué ayudas tiene el sitio, qué tan accesible es hoy y cómo avisarme si algo no funciona.</p>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2>Ayudas disponibles</h2>
+            <p>Casi todas están en el botón <span class="term">♿</span> del menú, que abre el panel de accesibilidad.</p>
+            <div class="table-wrap table-responsive mt-3">
+              <table class="table-escudo">
+                <caption>Tabla 1. Ayudas de accesibilidad del sitio</caption>
+                <thead><tr><th>Ayuda</th><th>A quién le sirve</th><th>Cómo se usa</th></tr></thead>
+                <tbody>
+                  <tr><td>Tamaño del texto</td><td>Adultos mayores y personas con baja visión</td><td>Botones A−, A y A+ del panel. Va del 90 % al 130 %.</td></tr>
+                  <tr><td>Pausar animaciones</td><td>Personas con TDAH, migraña o mareo por movimiento</td><td>Botón «Pausar animaciones» del panel. También se respeta la opción «reducir movimiento» del sistema.</td></tr>
+                  <tr><td>Modo oscuro</td><td>Personas sensibles a la luz o que leen de noche</td><td>Botón 🌙 del menú. Sigue la preferencia del sistema la primera vez.</td></tr>
+                  <tr><td>Transcripciones</td><td>Personas sordas o con baja audición</td><td>Botón «Ver transcripción» debajo de cada audio.</td></tr>
+                  <tr><td>Navegación con teclado</td><td>Personas con discapacidad motora o que usan lector de pantalla</td><td>Tab y Shift+Tab para moverse; el elemento activo se ve con un contorno naranja.</td></tr>
+                  <tr><td>Saltar al contenido</td><td>Usuarios de teclado y lector de pantalla</td><td>Al presionar Tab por primera vez aparece «Saltar al contenido».</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 class="mt-5">Atajos de teclado</h2>
+            <ul class="list-check mt-3">
+              <li><span class="term">Tab</span> y <span class="term">Shift + Tab</span>: avanzar y retroceder entre enlaces, botones y campos.</li>
+              <li><span class="term">Enter</span>: abrir un enlace o activar un botón.</li>
+              <li><span class="term">Espacio</span>: marcar una opción del autodiagnóstico.</li>
+              <li><span class="term">Escape</span>: cerrar el panel de accesibilidad.</li>
+            </ul>
+          </div>
+          <div class="col-lg-5">
+            <h2>Nivel de accesibilidad</h2>
+            <p>El objetivo es cumplir el nivel <strong>AA</strong> de las <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2</a>.</p>
+            <ol class="list-steps mt-3">
+              <li><strong>Prueba automática.</strong> Reviso cada página con axe-core. En la versión 1.2 no hay violaciones detectadas.</li>
+              <li><strong>Prueba con teclado.</strong> Recorro las páginas solo con Tab para revisar el orden y el foco.</li>
+              <li><strong>Revisión manual.</strong> Contraste, textos alternativos, títulos y formularios.</li>
+            </ol>
+            <h3 class="h5 mt-4">Limitaciones que conozco</h3>
+            <ul class="list-alert list-check">
+              <li>El video de demostración está en YouTube y depende de los subtítulos automáticos de esa plataforma.</li>
+              <li>Los audios usan una voz sintética de Windows, que puede sonar poco natural.</li>
+            </ul>
+            <div class="nota mt-4">
+              <p><strong>¿Encontraste una barrera?</strong> Escríbeme por el <a href="proyecto.html#contacto">formulario de contacto</a> o abre un reporte en el <a href="https://github.com/0iiguiovanyii0-pixel/escudo-pyme/issues" target="_blank" rel="noopener">repositorio del proyecto</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand text-white mb-2" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.4c0 7 4.8 12.3 11.5 14.3 6.7-2 11.5-7.3 11.5-14.3V6.8z" fill="#0f766e"/><path d="M16 6.2v19.6c-4.6-1.7-7.8-5.6-7.8-10.6V9.2z" fill="#0a4f4a"/><path d="m11.2 15.6 3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-white">Escudo Pyme</span></a>
+          <p class="mt-2">Una guía de seguridad digital para pequeños negocios en Colombia. La hice como proyecto de clase, sin fines comerciales.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="footer-title">La guía</h2>
+          <ul>
+            <li><a href="amenazas.html">Amenazas comunes</a></li>
+            <li><a href="buenas-practicas.html">Buenas prácticas</a></li>
+            <li><a href="herramientas.html">Herramientas gratuitas</a></li>
+            <li><a href="autodiagnostico.html">Autodiagnóstico</a></li>
+            <li><a href="proyecto.html#privacidad">Aviso de privacidad</a></li>
+            <li><a href="accesibilidad.html">Accesibilidad</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h2 class="footer-title">Si te pasa algo</h2>
+          <ul>
+            <li><a href="https://caivirtual.policia.gov.co" target="_blank" rel="noopener">CAI Virtual, Policía Nacional</a></li>
+            <li><a href="https://www.colcert.gov.co" target="_blank" rel="noopener">ColCERT</a></li>
+            <li><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">© <span data-anio>2026</span> Guiovany Abril De Alcazar · Electiva I: Diseño de aplicaciones web I · Corporación Universitaria Iberoamericana. Fotos de dominio público (CC0), los créditos están en <a href="proyecto.html#creditos">Sobre el proyecto</a>.</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animaciones.js"></script>
+</body>
+</html>

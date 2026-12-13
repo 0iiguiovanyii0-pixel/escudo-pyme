@@ -10,6 +10,11 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 | HU-03 | Modo oscuro | Adaptativo | `feature/HU-03-modo-oscuro` | Hecha |
 | HU-04 | Botón para volver arriba y barra de progreso de lectura | Perfectivo | `feature/HU-04-volver-arriba` | Hecha |
 | HU-05 | Descargar el resultado del autodiagnóstico | Perfectivo | `feature/HU-05-descargar-resultado` | Hecha |
+| HU-07 | Botón para pausar las animaciones | Accesibilidad (WCAG 2.2.2) | `feature/HU-07-pausar-animaciones` | Hecha |
+| HU-08 | Control de tamaño de texto (A− / A+) | Accesibilidad (WCAG 1.4.4) | `feature/HU-08-tamano-texto` | Hecha |
+| HU-06 | Transcripción de los audios de resumen | Accesibilidad (WCAG 1.2.1) | `feature/HU-06-transcripciones` | Hecha |
+| HU-09 | Página de accesibilidad | Accesibilidad | `feature/HU-09-pagina-accesibilidad` | Hecha |
+| HU-10 | Foco visible y navegación con teclado | Accesibilidad (WCAG 2.4.7) | `feature/HU-10-foco-visible` | Hecha |
 
 ---
 
@@ -70,3 +75,57 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 1. Junto al resultado aparece el botón «Descargar resultado».
 2. Se descarga un archivo `.txt` con la fecha, el puntaje, el nivel y las acciones recomendadas.
 3. El archivo se genera en el navegador, sin enviar datos a ningún servidor.
+
+## HU-07. Pausar las animaciones (issue #6)
+
+**Como** persona a la que el movimiento en pantalla distrae o marea,
+**quiero** un botón para detener las animaciones del sitio,
+**para** leer con calma.
+
+**Criterios de aceptación**
+1. Botón «Pausar animaciones» en el panel de accesibilidad del menú, en todas las páginas.
+2. Al activarlo se detienen la franja de términos, la red de puntos, las etiquetas flotantes y las animaciones al bajar.
+3. La elección se guarda en el navegador.
+
+## HU-08. Tamaño de texto (issue #7)
+
+**Como** adulto mayor o persona con baja visión,
+**quiero** agrandar el texto del sitio con un botón,
+**para** leer sin forzar la vista.
+
+**Criterios de aceptación**
+1. Botones A−, A y A+ en el panel de accesibilidad.
+2. El tamaño va del 90 % al 130 % y no rompe el diseño.
+3. La elección se guarda y se aplica en todas las páginas.
+
+## HU-06. Transcripción de los audios (issue #5)
+
+**Como** persona sorda o con baja audición (o alguien sin audífonos),
+**quiero** leer el texto de los audios de resumen,
+**para** no perderme esa información.
+
+**Criterios de aceptación**
+1. Debajo de cada audio hay un botón «Ver transcripción» que despliega el texto completo.
+2. El botón funciona con teclado y anuncia si está abierto o cerrado (`aria-expanded`).
+
+## HU-09. Página de accesibilidad (issue #8)
+
+**Como** usuario con alguna discapacidad,
+**quiero** una página que explique qué ayudas tiene el sitio y cómo reportar un problema,
+**para** saber cómo usarlo y a quién avisar.
+
+**Criterios de aceptación**
+1. Existe `accesibilidad.html` con la lista de ayudas.
+2. Explica el nivel buscado (WCAG 2.2 AA) y las limitaciones conocidas.
+3. Tiene un enlace en el pie de todas las páginas y en el panel de accesibilidad.
+
+## HU-10. Foco visible y teclado (issue #9)
+
+**Como** persona que navega solo con teclado,
+**quiero** ver siempre en qué elemento estoy,
+**para** no perderme al usar Tab.
+
+**Criterios de aceptación**
+1. Todos los enlaces, botones y campos muestran un contorno de foco de 3 px con buen contraste.
+2. El orden de tabulación sigue el orden visual.
+3. Se verifica recorriendo cada página solo con teclado.

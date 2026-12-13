@@ -12,6 +12,9 @@ document.addEventListener("DOMContentLoaded", () => {
   activarAutodiagnostico();
   avisoPrivacidad();
   activarModoOscuro();
+  activarPanelAccesibilidad();
+  activarTamanoTexto();
+  activarTranscripciones();
   activarVolverArriba();
   activarDescargaResultado();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -310,5 +313,84 @@ function activarDescargaResultado() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+}
+
+// HU-07: panel de accesibilidad y botón para pausar las animaciones
+function activarPanelAccesibilidad() {
+  const btn = document.getElementById("btn-a11y");
+  const panel = document.getElementById("panel-a11y");
+  if (!btn || !panel) return;
+  const abrir = (si) => {
+    panel.hidden = !si;
+    btn.setAttribute("aria-expanded", si ? "true" : "false");
+  };
+  btn.addEventListener("click", () => abrir(panel.hidden));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) { abrir(false); btn.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) abrir(false);
+  });
+
+  const pausa = document.getElementById("btn-pausa");
+  const pintarPausa = () => {
+    const pausado = document.documentElement.dataset.movimiento === "pausado";
+    pausa.setAttribute("aria-pressed", pausado ? "true" : "false");
+    pausa.textContent = pausado ? "▶ Reanudar animaciones" : "⏸ Pausar animaciones";
+  };
+  pintarPausa();
+  pausa.addEventListener("click", () => {
+    if (document.documentElement.dataset.movimiento === "pausado") {
+      try { localStorage.removeItem("escudo-movimiento"); } catch (e) {}
+      location.reload();
+      return;
+    }
+    document.documentElement.dataset.movimiento = "pausado";
+    try { localStorage.setItem("escudo-movimiento", "pausado"); } catch (e) {}
+    if (window.escudoPausarAnimaciones) window.escudoPausarAnimaciones();
+    pintarPausa();
+  });
+}
+
+// HU-08: tamaño de texto entre 90 % y 130 %
+function activarTamanoTexto() {
+  const botones = document.querySelectorAll("[data-texto]");
+  if (!botones.length) return;
+  const valor = document.getElementById("valor-texto");
+  const pasos = [90, 100, 110, 120, 130];
+  let actual = 100;
+  try { actual = Number(localStorage.getItem("escudo-texto")) || 100; } catch (e) {}
+  const aplicar = () => {
+    document.documentElement.style.fontSize = actual === 100 ? "" : actual + "%";
+    if (valor) valor.textContent = actual + " %";
+    botones.forEach((b) => {
+      const tope = (b.dataset.texto === "menos" && actual === pasos[0]) || (b.dataset.texto === "mas" && actual === pasos[pasos.length - 1]);
+      b.setAttribute("aria-disabled", tope ? "true" : "false");
+    });
+    try { actual === 100 ? localStorage.removeItem("escudo-texto") : localStorage.setItem("escudo-texto", String(actual)); } catch (e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  botones.forEach((b) => b.addEventListener("click", () => {
+    const i = pasos.indexOf(actual);
+    if (b.dataset.texto === "menos" && i > 0) actual = pasos[i - 1];
+    if (b.dataset.texto === "mas" && i < pasos.length - 1) actual = pasos[i + 1];
+    if (b.dataset.texto === "normal") actual = 100;
+    aplicar();
+  }));
+  aplicar();
+}
+
+// HU-06: mostrar u ocultar la transcripción de cada audio (WCAG 1.2.1)
+function activarTranscripciones() {
+  document.querySelectorAll(".btn-transcripcion").forEach((btn) => {
+    const caja = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!caja) return;
+    btn.addEventListener("click", () => {
+      const abrir = caja.hidden;
+      caja.hidden = !abrir;
+      btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+      btn.textContent = abrir ? "Ocultar transcripción" : "Ver transcripción";
+    });
   });
 }
