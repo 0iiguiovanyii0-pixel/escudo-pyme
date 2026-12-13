@@ -11,6 +11,7 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 | HU-04 | Botón para volver arriba y barra de progreso de lectura | Perfectivo | `feature/HU-04-volver-arriba` | Hecha |
 | HU-05 | Descargar el resultado del autodiagnóstico | Perfectivo | `feature/HU-05-descargar-resultado` | Hecha |
 | HU-07 | Botón para pausar las animaciones | Accesibilidad (WCAG 2.2.2) | `feature/HU-07-pausar-animaciones` | Hecha |
+| HU-08 | Control de tamaño de texto (A− / A+) | Accesibilidad (WCAG 1.4.4) | `feature/HU-08-tamano-texto` | Hecha |
 
 ---
 
@@ -82,3 +83,14 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 1. Botón «Pausar animaciones» en el panel de accesibilidad del menú, en todas las páginas.
 2. Al activarlo se detienen la franja de términos, la red de puntos, las etiquetas flotantes y las animaciones al bajar.
 3. La elección se guarda en el navegador.
+
+## HU-08. Tamaño de texto (issue #7)
+
+**Como** adulto mayor o persona con baja visión,
+**quiero** agrandar el texto del sitio con un botón,
+**para** leer sin forzar la vista.
+
+**Criterios de aceptación**
+1. Botones A−, A y A+ en el panel de accesibilidad.
+2. El tamaño va del 90 % al 130 % y no rompe el diseño.
+3. La elección se guarda y se aplica en todas las páginas.

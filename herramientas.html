@@ -30,6 +30,12 @@
       try { if (localStorage.getItem("escudo-movimiento") === "pausado") document.documentElement.dataset.movimiento = "pausado"; } catch (e) {}
     })();
   </script>
+  <script>
+    // HU-08: tamaño de texto guardado
+    (function () {
+      try { var t = localStorage.getItem("escudo-texto"); if (t) document.documentElement.style.fontSize = t + "%"; } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -52,7 +58,14 @@
             <button class="btn-tema" id="btn-a11y" type="button" aria-expanded="false" aria-controls="panel-a11y" aria-label="Ajustes de accesibilidad" title="Ajustes de accesibilidad"><span aria-hidden="true">♿</span></button>
             <div class="panel-a11y" id="panel-a11y" hidden>
               <p class="panel-a11y-titulo">Accesibilidad</p>
-              <!-- a11y-texto -->
+              <div class="a11y-grupo" role="group" aria-labelledby="lbl-texto">
+                <span class="a11y-label" id="lbl-texto">Tamaño del texto <span class="a11y-valor" id="valor-texto" aria-live="polite">100 %</span></span>
+                <div class="a11y-fila">
+                  <button type="button" class="a11y-opcion" data-texto="menos" aria-label="Reducir el texto">A−</button>
+                  <button type="button" class="a11y-opcion" data-texto="normal" aria-label="Tamaño normal del texto">A</button>
+                  <button type="button" class="a11y-opcion" data-texto="mas" aria-label="Aumentar el texto">A+</button>
+                </div>
+              </div>
               <div class="a11y-grupo">
                 <span class="a11y-label">Movimiento</span>
                 <button type="button" class="a11y-opcion" id="btn-pausa" aria-pressed="false">⏸ Pausar animaciones</button>
