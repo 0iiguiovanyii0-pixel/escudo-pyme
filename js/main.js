@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   avisoPrivacidad();
   activarModoOscuro();
   activarPanelAccesibilidad();
+  activarTamanoTexto();
   activarVolverArriba();
   activarDescargaResultado();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -349,4 +350,32 @@ function activarPanelAccesibilidad() {
     if (window.escudoPausarAnimaciones) window.escudoPausarAnimaciones();
     pintarPausa();
   });
+}
+
+// HU-08: tamaño de texto entre 90 % y 130 %
+function activarTamanoTexto() {
+  const botones = document.querySelectorAll("[data-texto]");
+  if (!botones.length) return;
+  const valor = document.getElementById("valor-texto");
+  const pasos = [90, 100, 110, 120, 130];
+  let actual = 100;
+  try { actual = Number(localStorage.getItem("escudo-texto")) || 100; } catch (e) {}
+  const aplicar = () => {
+    document.documentElement.style.fontSize = actual === 100 ? "" : actual + "%";
+    if (valor) valor.textContent = actual + " %";
+    botones.forEach((b) => {
+      const tope = (b.dataset.texto === "menos" && actual === pasos[0]) || (b.dataset.texto === "mas" && actual === pasos[pasos.length - 1]);
+      b.setAttribute("aria-disabled", tope ? "true" : "false");
+    });
+    try { actual === 100 ? localStorage.removeItem("escudo-texto") : localStorage.setItem("escudo-texto", String(actual)); } catch (e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  botones.forEach((b) => b.addEventListener("click", () => {
+    const i = pasos.indexOf(actual);
+    if (b.dataset.texto === "menos" && i > 0) actual = pasos[i - 1];
+    if (b.dataset.texto === "mas" && i < pasos.length - 1) actual = pasos[i + 1];
+    if (b.dataset.texto === "normal") actual = 100;
+    aplicar();
+  }));
+  aplicar();
 }
