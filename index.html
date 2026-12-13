@@ -24,6 +24,18 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    // HU-07: si la persona pausó las animaciones, se respeta antes de pintar la página
+    (function () {
+      try { if (localStorage.getItem("escudo-movimiento") === "pausado") document.documentElement.dataset.movimiento = "pausado"; } catch (e) {}
+    })();
+  </script>
+  <script>
+    // HU-08: tamaño de texto guardado
+    (function () {
+      try { var t = localStorage.getItem("escudo-texto"); if (t) document.documentElement.style.fontSize = t + "%"; } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -42,6 +54,25 @@
           <li class="nav-item"><a class="nav-link" href="autodiagnostico.html">Autodiagnóstico</a></li>
           <li class="nav-item"><a class="nav-link" href="glosario.html">Glosario</a></li>
           <li class="nav-item"><a class="nav-link" href="proyecto.html">Sobre el proyecto</a></li>
+          <li class="nav-item ms-lg-2 position-relative">
+            <button class="btn-tema" id="btn-a11y" type="button" aria-expanded="false" aria-controls="panel-a11y" aria-label="Ajustes de accesibilidad" title="Ajustes de accesibilidad"><span aria-hidden="true">♿</span></button>
+            <div class="panel-a11y" id="panel-a11y" hidden>
+              <p class="panel-a11y-titulo">Accesibilidad</p>
+              <div class="a11y-grupo" role="group" aria-labelledby="lbl-texto">
+                <span class="a11y-label" id="lbl-texto">Tamaño del texto <span class="a11y-valor" id="valor-texto" aria-live="polite">100 %</span></span>
+                <div class="a11y-fila">
+                  <button type="button" class="a11y-opcion" data-texto="menos" aria-label="Reducir el texto">A−</button>
+                  <button type="button" class="a11y-opcion" data-texto="normal" aria-label="Tamaño normal del texto">A</button>
+                  <button type="button" class="a11y-opcion" data-texto="mas" aria-label="Aumentar el texto">A+</button>
+                </div>
+              </div>
+              <div class="a11y-grupo">
+                <span class="a11y-label">Movimiento</span>
+                <button type="button" class="a11y-opcion" id="btn-pausa" aria-pressed="false">⏸ Pausar animaciones</button>
+              </div>
+              <a class="a11y-link" href="accesibilidad.html">Ver todas las ayudas</a>
+            </div>
+          </li>
           <li class="nav-item ms-lg-2"><button class="btn-tema" id="btn-tema" type="button" aria-label="Activar modo oscuro" title="Cambiar tema"><span aria-hidden="true">🌙</span></button></li>
         </ul>
       </div>
@@ -203,17 +234,18 @@
           <p class="mt-2">Una guía de seguridad digital para pequeños negocios en Colombia. La hice como proyecto de clase, sin fines comerciales.</p>
         </div>
         <div class="col-6 col-lg-3">
-          <h4>La guía</h4>
+          <h2 class="footer-title">La guía</h2>
           <ul>
             <li><a href="amenazas.html">Amenazas comunes</a></li>
             <li><a href="buenas-practicas.html">Buenas prácticas</a></li>
             <li><a href="herramientas.html">Herramientas gratuitas</a></li>
             <li><a href="autodiagnostico.html">Autodiagnóstico</a></li>
             <li><a href="proyecto.html#privacidad">Aviso de privacidad</a></li>
+            <li><a href="accesibilidad.html">Accesibilidad</a></li>
           </ul>
         </div>
         <div class="col-6 col-lg-4">
-          <h4>Si te pasa algo</h4>
+          <h2 class="footer-title">Si te pasa algo</h2>
           <ul>
             <li><a href="https://caivirtual.policia.gov.co" target="_blank" rel="noopener">CAI Virtual, Policía Nacional</a></li>
             <li><a href="https://www.colcert.gov.co" target="_blank" rel="noopener">ColCERT</a></li>
