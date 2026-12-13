@@ -24,7 +24,7 @@
 
   // 2. Textos y botones de la cabecera
   gsap.from(".page-head .eyebrow, .page-head .lead, .page-head .btn, .page-head p.mb-0, .hero-dark .eyebrow, .hero-dark .lead, .hero-dark .btn, .hero-meta > div", {
-    y: 26, autoAlpha: 0, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35,
+    y: 26, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35,
   });
 
   // 3. Fotos de cabecera: se destapan de abajo hacia arriba y hacen parallax al bajar
@@ -37,8 +37,8 @@
 
   // 4. Candado de la portada y etiquetas flotantes
   if (document.querySelector(".tilt-wrap")) {
-    gsap.from(".tilt-card", { y: 60, rotateX: 18, autoAlpha: 0, duration: 1.4, ease: "power4.out", delay: 0.3 });
-    gsap.from(".chip", { scale: 0.6, autoAlpha: 0, duration: 0.7, ease: "back.out(2)", stagger: 0.18, delay: 1 });
+    gsap.from(".tilt-card", { y: 60, rotateX: 18, opacity: 0, duration: 1.4, ease: "power4.out", delay: 0.3 });
+    gsap.from(".chip", { scale: 0.6, opacity: 0, duration: 0.7, ease: "back.out(2)", stagger: 0.18, delay: 1 });
     gsap.to(".chip-1", { y: -10, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
     gsap.to(".chip-2", { y: 12, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
     gsap.to(".chip-3", { y: -8, duration: 2.1, ease: "sine.inOut", yoyo: true, repeat: -1 });
@@ -66,12 +66,13 @@
     });
   }
 
-  // 7. Elementos que aparecen al hacer scroll, en grupos
+  // 7. Elementos que aparecen al hacer scroll, en grupos.
+  // Issue #11: se anima solo la opacidad (no visibility) para que los lectores de pantalla siempre encuentren los títulos.
   const aparecer = ".card-e:not(#resultado), .q-card, .glos-item, .table-wrap, .nota, .copy-box, .audio-box, .video-box, section.block h2, section.block .eyebrow, .list-steps > li, .list-check > li";
-  gsap.set(aparecer, { y: 34, autoAlpha: 0 });
+  gsap.set(aparecer, { y: 34, opacity: 0 });
   ScrollTrigger.batch(aparecer, {
     start: "top 90%",
-    onEnter: (lote) => gsap.to(lote, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true }),
+    onEnter: (lote) => gsap.to(lote, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true }),
   });
 
   // 8. Fotos dentro del contenido: parallax suave
@@ -84,7 +85,7 @@
 
   // 9. Filas de las tablas
   document.querySelectorAll(".table-escudo tbody").forEach((tb) => {
-    gsap.from(tb.children, { x: -18, autoAlpha: 0, duration: 0.5, ease: "power2.out", stagger: 0.06, scrollTrigger: { trigger: tb, start: "top 85%" } });
+    gsap.from(tb.children, { x: -18, opacity: 0, duration: 0.5, ease: "power2.out", stagger: 0.06, scrollTrigger: { trigger: tb, start: "top 85%" } });
   });
 
   addEventListener("load", () => ScrollTrigger.refresh());
