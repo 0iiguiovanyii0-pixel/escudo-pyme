@@ -254,7 +254,7 @@ window.escudoPausarAnimaciones = function () {
   if (!window.gsap) return;
   gsap.globalTimeline.getChildren(true, true, false).forEach((t) => { t.progress(1); t.kill(); });
   if (window.ScrollTrigger) ScrollTrigger.getAll().forEach((st) => st.kill());
-  if (window.escudoAparecer) gsap.set(window.escudoAparecer, { autoAlpha: 1, y: 0 });
+  if (window.escudoAparecer) gsap.set(window.escudoAparecer, { opacity: 1, y: 0 });
   gsap.set(".tilt-card, .chip, .marquee-track, .btn-brand, .btn-line, .btn-line-light, figure.foto img, .card-e .img-box img, .head-img-box img, h1 .w > span",
     { clearProps: "transform" });
   gsap.set(".head-img-box", { clearProps: "clipPath" });
