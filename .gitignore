@@ -15,3 +15,7 @@ borradores/
 Thumbs.db
 desktop.ini
 *.log
+
+# Sitio generado por herramientas/construir.py (se reconstruye, no se versiona)
+dist/
+__pycache__/
