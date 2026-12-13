@@ -1,5 +1,18 @@
 # Registro de cambios
 
+## v1.3 · 13/12/2026 · Mantenimiento perfectivo: reingeniería de la estructura (#12)
+
+**Sin cambios para el usuario.** El sitio generado es idéntico, byte a byte, al de la v1.2.
+
+- La cabecera, el menú, el panel de accesibilidad y el pie pasan a dos plantillas compartidas en `src/plantillas/`. Antes estaban copiados en las 9 páginas (1.054 líneas, el 48,5 % del HTML).
+- Cada página queda en `src/paginas/` con su contenido y un bloque de datos (título y descripción).
+- Nuevo generador `herramientas/construir.py`, que arma el sitio en `dist/`.
+- Nuevas herramientas: `herramientas/analizar.py` (ingeniería inversa) y `herramientas/extraer.py` (migración).
+- Nueva prueba `pruebas/equivalencia.py`; las pruebas de aceptación ahora revisan `dist/`.
+- `netlify.toml` con el comando de construcción y la carpeta de publicación.
+
+**Pruebas:** 35 de 35 archivos idénticos a la v1.2; 22 de 22 pruebas de aceptación aprobadas.
+
 ## v1.2 · 13/12/2026 · Iteración 3: accesibilidad
 
 **Errores corregidos**
