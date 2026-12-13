@@ -424,3 +424,15 @@ figure.foto img { transform-origin: center; }
 @media (max-width: 991px) {
   .panel-a11y { position: static; width: auto; margin-top: .5rem; }
 }
+
+/* HU-06: transcripción de los audios */
+.btn-transcripcion {
+  font-family: var(--font-mono); font-size: .8rem; font-weight: 700; margin-top: .7rem;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border-radius: 8px; padding: .4rem .8rem; min-height: 36px;
+}
+.btn-transcripcion:hover { border-color: var(--brand); }
+.transcripcion {
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand);
+  border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; margin-top: .6rem; color: var(--ink);
+}
