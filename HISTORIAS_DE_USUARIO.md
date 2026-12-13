@@ -12,6 +12,7 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 | HU-05 | Descargar el resultado del autodiagnóstico | Perfectivo | `feature/HU-05-descargar-resultado` | Hecha |
 | HU-07 | Botón para pausar las animaciones | Accesibilidad (WCAG 2.2.2) | `feature/HU-07-pausar-animaciones` | Hecha |
 | HU-08 | Control de tamaño de texto (A− / A+) | Accesibilidad (WCAG 1.4.4) | `feature/HU-08-tamano-texto` | Hecha |
+| HU-06 | Transcripción de los audios de resumen | Accesibilidad (WCAG 1.2.1) | `feature/HU-06-transcripciones` | Hecha |
 
 ---
 
@@ -94,3 +95,13 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 1. Botones A−, A y A+ en el panel de accesibilidad.
 2. El tamaño va del 90 % al 130 % y no rompe el diseño.
 3. La elección se guarda y se aplica en todas las páginas.
+
+## HU-06. Transcripción de los audios (issue #5)
+
+**Como** persona sorda o con baja audición (o alguien sin audífonos),
+**quiero** leer el texto de los audios de resumen,
+**para** no perderme esa información.
+
+**Criterios de aceptación**
+1. Debajo de cada audio hay un botón «Ver transcripción» que despliega el texto completo.
+2. El botón funciona con teclado y anuncia si está abierto o cerrado (`aria-expanded`).

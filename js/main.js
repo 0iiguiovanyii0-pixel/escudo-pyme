@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   activarModoOscuro();
   activarPanelAccesibilidad();
   activarTamanoTexto();
+  activarTranscripciones();
   activarVolverArriba();
   activarDescargaResultado();
   document.querySelectorAll("[data-anio]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -378,4 +379,18 @@ function activarTamanoTexto() {
     aplicar();
   }));
   aplicar();
+}
+
+// HU-06: mostrar u ocultar la transcripción de cada audio (WCAG 1.2.1)
+function activarTranscripciones() {
+  document.querySelectorAll(".btn-transcripcion").forEach((btn) => {
+    const caja = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!caja) return;
+    btn.addEventListener("click", () => {
+      const abrir = caja.hidden;
+      caja.hidden = !abrir;
+      btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+      btn.textContent = abrir ? "Ocultar transcripción" : "Ver transcripción";
+    });
+  });
 }
