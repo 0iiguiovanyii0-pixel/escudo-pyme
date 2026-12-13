@@ -1,5 +1,6 @@
 # Pruebas de aceptación de Escudo Pyme: HU-01 a HU-10 y errores corregidos (#1, #2, #3, #11)
 # Se ejecutan en la rama qa antes de pasar a producción: python pruebas/verificar_historias.py
+# Desde la v1.3 revisan el sitio generado en dist/ (primero: python herramientas/construir.py)
 import os
 import sys
 
@@ -9,7 +10,7 @@ try:
 except Exception:
     pass
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist")
 
 
 def leer(ruta):

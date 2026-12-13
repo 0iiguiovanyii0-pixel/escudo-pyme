@@ -1,0 +1,64 @@
+<!--
+titulo: Accesibilidad
+descripcion: Ayudas de accesibilidad de Escudo Pyme, nivel de conformidad y cómo reportar un problema.
+og_descripcion: Ayudas de accesibilidad de Escudo Pyme.
+-->
+  <main id="contenido">
+    <header class="page-head">
+      <div class="container">
+        <span class="eyebrow">Accesibilidad</span>
+        <h1>Un sitio que cualquiera pueda usar</h1>
+        <p class="lead mt-3">Quiero que esta guía la pueda usar un dueño de negocio con baja visión, alguien que no oye bien o una persona que navega solo con el teclado. Aquí cuento qué ayudas tiene el sitio, qué tan accesible es hoy y cómo avisarme si algo no funciona.</p>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2>Ayudas disponibles</h2>
+            <p>Casi todas están en el botón <span class="term">♿</span> del menú, que abre el panel de accesibilidad.</p>
+            <div class="table-wrap table-responsive mt-3">
+              <table class="table-escudo">
+                <caption>Tabla 1. Ayudas de accesibilidad del sitio</caption>
+                <thead><tr><th>Ayuda</th><th>A quién le sirve</th><th>Cómo se usa</th></tr></thead>
+                <tbody>
+                  <tr><td>Tamaño del texto</td><td>Adultos mayores y personas con baja visión</td><td>Botones A−, A y A+ del panel. Va del 90 % al 130 %.</td></tr>
+                  <tr><td>Pausar animaciones</td><td>Personas con TDAH, migraña o mareo por movimiento</td><td>Botón «Pausar animaciones» del panel. También se respeta la opción «reducir movimiento» del sistema.</td></tr>
+                  <tr><td>Modo oscuro</td><td>Personas sensibles a la luz o que leen de noche</td><td>Botón 🌙 del menú. Sigue la preferencia del sistema la primera vez.</td></tr>
+                  <tr><td>Transcripciones</td><td>Personas sordas o con baja audición</td><td>Botón «Ver transcripción» debajo de cada audio.</td></tr>
+                  <tr><td>Navegación con teclado</td><td>Personas con discapacidad motora o que usan lector de pantalla</td><td>Tab y Shift+Tab para moverse; el elemento activo se ve con un contorno naranja.</td></tr>
+                  <tr><td>Saltar al contenido</td><td>Usuarios de teclado y lector de pantalla</td><td>Al presionar Tab por primera vez aparece «Saltar al contenido».</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 class="mt-5">Atajos de teclado</h2>
+            <ul class="list-check mt-3">
+              <li><span class="term">Tab</span> y <span class="term">Shift + Tab</span>: avanzar y retroceder entre enlaces, botones y campos.</li>
+              <li><span class="term">Enter</span>: abrir un enlace o activar un botón.</li>
+              <li><span class="term">Espacio</span>: marcar una opción del autodiagnóstico.</li>
+              <li><span class="term">Escape</span>: cerrar el panel de accesibilidad.</li>
+            </ul>
+          </div>
+          <div class="col-lg-5">
+            <h2>Nivel de accesibilidad</h2>
+            <p>El objetivo es cumplir el nivel <strong>AA</strong> de las <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2</a>.</p>
+            <ol class="list-steps mt-3">
+              <li><strong>Prueba automática.</strong> Reviso cada página con axe-core. En la versión 1.2 no hay violaciones detectadas.</li>
+              <li><strong>Prueba con teclado.</strong> Recorro las páginas solo con Tab para revisar el orden y el foco.</li>
+              <li><strong>Revisión manual.</strong> Contraste, textos alternativos, títulos y formularios.</li>
+            </ol>
+            <h3 class="h5 mt-4">Limitaciones que conozco</h3>
+            <ul class="list-alert list-check">
+              <li>El video de demostración está en YouTube y depende de los subtítulos automáticos de esa plataforma.</li>
+              <li>Los audios usan una voz sintética de Windows, que puede sonar poco natural.</li>
+            </ul>
+            <div class="nota mt-4">
+              <p><strong>¿Encontraste una barrera?</strong> Escríbeme por el <a href="proyecto.html#contacto">formulario de contacto</a> o abre un reporte en el <a href="https://github.com/0iiguiovanyii0-pixel/escudo-pyme/issues" target="_blank" rel="noopener">repositorio del proyecto</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>

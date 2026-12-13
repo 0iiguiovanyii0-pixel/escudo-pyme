@@ -21,10 +21,51 @@ Flujo: `feature/HU-0X` → `develop` → `qa` → `main`.
 
 Las historias de usuario están en [HISTORIAS_DE_USUARIO.md](HISTORIAS_DE_USUARIO.md).
 
-## Cómo verlo en local
+## Estructura del proyecto (desde la v1.3)
 
-Abrir `index.html` en el navegador, o servir la carpeta con cualquier servidor estático:
+Desde la versión 1.3 el sitio se arma a partir de plantillas. La cabecera, el menú, el panel de accesibilidad y el pie se escriben una sola vez y se comparten entre las 9 páginas.
 
 ```
-python -m http.server 8000
+src/
+  plantillas/cabecera.html   cabecera, menú y panel de accesibilidad (una sola copia)
+  plantillas/pie.html        pie y scripts (una sola copia)
+  paginas/*.html             contenido propio de cada página y sus datos (título, descripción)
+  css/ js/ img/ media/       recursos estáticos
+herramientas/
+  construir.py               genera el sitio en dist/
+  analizar.py                mide la estructura (ingeniería inversa)
+  extraer.py                 migración de la v1.2 a plantillas (se usó una sola vez)
+pruebas/
+  equivalencia.py            compara dist/ con la v1.2, byte a byte
+  verificar_historias.py     pruebas de aceptación HU-01 a HU-10
+dist/                        sitio generado (no se sube al repositorio)
 ```
+
+Cada página de `src/paginas/` empieza con un bloque de datos:
+
+```
+<!--
+titulo: Glosario
+descripcion: Glosario de términos de ciberseguridad...
+-->
+```
+
+Para la página 404 se agregan `robots: noindex` y `rutas: absolutas`.
+
+## Cómo construirlo y verlo en local
+
+```
+python herramientas/construir.py
+python -m http.server 8000 --directory dist
+```
+
+## Pruebas
+
+```
+python pruebas/equivalencia.py
+python pruebas/verificar_historias.py
+```
+
+## Publicación
+
+Se publica la carpeta `dist/` en Netlify. El archivo `netlify.toml` deja configurado el comando de construcción y la carpeta de publicación para cuando el sitio se conecte al repositorio.
