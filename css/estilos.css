@@ -393,3 +393,6 @@ figure.foto img { transform-origin: center; }
 
 /* Issue #1: los enlaces dentro del texto del pie se subrayan (WCAG 1.4.1) */
 .site-footer .legal a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Issue #2: títulos del pie como h2 con el mismo aspecto (orden de títulos, WCAG 1.3.1) */
+.site-footer .footer-title { color: #fff; font-size: 1rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; }
