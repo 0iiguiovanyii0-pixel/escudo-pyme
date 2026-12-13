@@ -14,6 +14,7 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 | HU-08 | Control de tamaño de texto (A− / A+) | Accesibilidad (WCAG 1.4.4) | `feature/HU-08-tamano-texto` | Hecha |
 | HU-06 | Transcripción de los audios de resumen | Accesibilidad (WCAG 1.2.1) | `feature/HU-06-transcripciones` | Hecha |
 | HU-09 | Página de accesibilidad | Accesibilidad | `feature/HU-09-pagina-accesibilidad` | Hecha |
+| HU-10 | Foco visible y navegación con teclado | Accesibilidad (WCAG 2.4.7) | `feature/HU-10-foco-visible` | Hecha |
 
 ---
 
@@ -117,3 +118,14 @@ Cada historia se relaciona con un tipo de mantenimiento de software y se desarro
 1. Existe `accesibilidad.html` con la lista de ayudas.
 2. Explica el nivel buscado (WCAG 2.2 AA) y las limitaciones conocidas.
 3. Tiene un enlace en el pie de todas las páginas y en el panel de accesibilidad.
+
+## HU-10. Foco visible y teclado (issue #9)
+
+**Como** persona que navega solo con teclado,
+**quiero** ver siempre en qué elemento estoy,
+**para** no perderme al usar Tab.
+
+**Criterios de aceptación**
+1. Todos los enlaces, botones y campos muestran un contorno de foco de 3 px con buen contraste.
+2. El orden de tabulación sigue el orden visual.
+3. Se verifica recorriendo cada página solo con teclado.

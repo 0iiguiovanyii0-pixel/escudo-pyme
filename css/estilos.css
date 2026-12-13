@@ -436,3 +436,14 @@ figure.foto img { transform-origin: center; }
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand);
   border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; margin-top: .6rem; color: var(--ink);
 }
+
+/* HU-10: foco visible de 3 px en todos los elementos interactivos (WCAG 2.4.7 y 2.4.11) */
+:focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+.btn:focus-visible, .btn-copy:focus-visible, .nav-link:focus-visible, .btn-tema:focus-visible,
+.form-control:focus-visible, .form-select:focus-visible, .form-check-input:focus-visible,
+.a11y-opcion:focus-visible, .btn-transcripcion:focus-visible, .navbar-toggler:focus-visible {
+  outline: 3px solid #b45309; outline-offset: 3px; box-shadow: none;
+}
+.q-opts input:focus-visible + label { outline: 3px solid #b45309; outline-offset: 2px; }
+.hero-dark :focus-visible, .site-footer :focus-visible, .copy-box :focus-visible,
+[data-tema="oscuro"] :focus-visible { outline-color: #fbbf24; }
